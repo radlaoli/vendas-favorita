@@ -8,6 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
-data/
 *.env
 .ipynb_checkpoints/
+data/train.csv
