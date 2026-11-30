@@ -7,7 +7,9 @@ authors = [
     { name = "radla", email = "radlaoliveira5@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+]
 
 [project.scripts]
 vendas-favorita = "vendas_favorita:main"
