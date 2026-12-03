@@ -1,6 +1,6 @@
 # Previsão de vendas da loja 44
 
-Projeto da disciplina IMD1151, na trilha B de modelagem preditiva.
+Projeto da disciplina de Ciência de Dados, na trilha B de modelagem preditiva.
 
 ## Pergunta de pesquisa
 
