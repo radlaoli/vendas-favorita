@@ -1,0 +1,91 @@
+{
+  "loja": 44,
+  "familia": "GROCERY I",
+  "local": {
+    "store_nbr": 44,
+    "city": "Quito",
+    "state": "Pichincha",
+    "type": "A",
+    "cluster": 5
+  },
+  "registros_recorte": 1684,
+  "datas_ausentes": [
+    "2013-12-25",
+    "2014-12-25",
+    "2015-12-25",
+    "2016-12-25"
+  ],
+  "vendas_zeradas": 5,
+  "divisao": [
+    {
+      "período": "treino",
+      "início": "2013-01-01",
+      "fim": "2017-05-23",
+      "dias no calendário": 1604,
+      "dias avaliáveis": 1585,
+      "dias excluídos": 19
+    },
+    {
+      "período": "validacao",
+      "início": "2017-05-24",
+      "fim": "2017-06-20",
+      "dias no calendário": 28,
+      "dias avaliáveis": 28,
+      "dias excluídos": 0
+    },
+    {
+      "período": "teste",
+      "início": "2017-06-21",
+      "fim": "2017-08-15",
+      "dias no calendário": 56,
+      "dias avaliáveis": 56,
+      "dias excluídos": 0
+    }
+  ],
+  "validacao": [
+    {
+      "modelo": "referencia",
+      "MAE": 1663.5714285714287,
+      "RMSE": 1996.74458270742,
+      "viés médio (previsto - real)": 47.357142857142854,
+      "dias": 28
+    },
+    {
+      "modelo": "regressao",
+      "MAE": 1237.8737006967292,
+      "RMSE": 1643.3022375477826,
+      "viés médio (previsto - real)": -549.2237251463165,
+      "dias": 28
+    }
+  ],
+  "teste": [
+    {
+      "modelo": "referencia",
+      "MAE": 1420.3392857142858,
+      "RMSE": 1850.7379850442671,
+      "viés médio (previsto - real)": 238.875,
+      "dias": 56
+    },
+    {
+      "modelo": "regressao",
+      "MAE": 852.6704296490963,
+      "RMSE": 1235.9633453244346,
+      "viés médio (previsto - real)": -234.97588703596975,
+      "dias": 56
+    }
+  ],
+  "metodo_selecionado_validacao": "regressao",
+  "reducao_mae_percentual": 39.96713051415106,
+  "dias_regressao_melhor": 42,
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "bibliotecas": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "ipykernel": "7.4.0",
+    "nbconvert": "7.17.2"
+  }
+}
