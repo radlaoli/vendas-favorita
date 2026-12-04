@@ -1,0 +1,39 @@
+date,sales,onpromotion,ano,dia_semana,evento,tem_evento,pagamento,pos_terremoto,extremo
+2013-01-01,0.0,0.0,2013,Ter,Primer dia del ano,True,True,False,True
+2013-01-08,19849.0,0.0,2013,Ter,,False,False,False,True
+2013-01-22,19263.0,0.0,2013,Ter,,False,False,False,True
+2013-02-14,26067.0,0.0,2013,Qui,,False,False,False,True
+2013-11-07,22024.0,0.0,2013,Qui,,False,False,False,True
+2013-11-12,46271.0,0.0,2013,Ter,,False,False,False,True
+2013-12-02,22534.0,0.0,2013,Seg,,False,False,False,True
+2014-01-01,0.0,0.0,2014,Qua,Primer dia del ano,True,True,False,True
+2014-07-25,19458.0,6.0,2014,Sex,,False,False,False,True
+2014-10-08,21785.0,5.0,2014,Qua,,False,False,False,True
+2014-12-16,37106.0,7.0,2014,Ter,,False,True,False,True
+2015-01-01,0.0,0.0,2015,Qui,Primer dia del ano,True,True,False,True
+2015-10-03,18551.0,15.0,2015,Sáb,,False,False,False,True
+2015-10-04,18974.0,17.0,2015,Dom,,False,False,False,True
+2015-10-27,23233.0,5.0,2015,Ter,,False,False,False,True
+2015-12-12,19210.0,23.0,2015,Sáb,,False,False,False,True
+2015-12-20,18993.0,18.0,2015,Dom,,False,False,False,True
+2016-01-01,0.0,0.0,2016,Sex,Primer dia del ano,True,True,False,True
+2016-04-03,19216.0,32.0,2016,Dom,,False,False,False,True
+2016-04-17,29670.0,36.0,2016,Dom,Terremoto Manabi+1,True,False,True,True
+2016-04-18,29193.0,40.0,2016,Seg,Terremoto Manabi+2,True,False,True,True
+2016-04-19,24861.0,27.0,2016,Ter,Terremoto Manabi+3,True,False,True,True
+2016-04-20,19971.0,43.0,2016,Qua,Terremoto Manabi+4,True,False,True,True
+2016-04-30,21613.0,69.0,2016,Sáb,Terremoto Manabi+14,True,True,True,True
+2016-10-01,18896.0,68.0,2016,Sáb,,False,True,False,True
+2016-10-02,21540.0,69.0,2016,Dom,,False,False,False,True
+2016-11-06,18894.0,93.0,2016,Dom,,False,False,False,True
+2016-11-13,19873.0,95.0,2016,Dom,,False,False,False,True
+2016-11-20,18970.0,115.0,2016,Dom,,False,False,False,True
+2016-12-04,19720.0,120.0,2016,Dom,,False,False,False,True
+2016-12-17,19155.0,149.0,2016,Sáb,,False,False,False,True
+2016-12-18,22318.0,150.0,2016,Dom,,False,False,False,True
+2016-12-21,19406.0,144.0,2016,Qua,Navidad-4,True,False,False,True
+2016-12-23,18341.0,135.0,2016,Sex,Navidad-2,True,False,False,True
+2017-01-01,0.0,0.0,2017,Dom,,False,True,False,True
+2017-01-02,20083.0,112.0,2017,Seg,Traslado Primer dia del ano,True,False,False,True
+2017-03-05,18768.0,61.0,2017,Dom,,False,False,False,True
+2017-04-01,24134.0,52.0,2017,Sáb,,False,True,False,True
