@@ -11030,6 +11030,9 @@ Viés da regressão no teste: -235.0
 <li>As quantidades de diferentes produtos podem ter unidades distintas. O alvo agregado requer essa cautela de interpretação e não mede faturamento.</li>
 <li>Preservamos vendas zeradas e datas ausentes. Os arquivos não confirmam o motivo de cada zero ou lacuna. A exclusão de dias sem histórico suficiente reduz a cobertura, informada na tabela de divisão temporal.</li>
 <li>A regressão representa combinações lineares. Feriados, promoções e eventos excepcionais podem contribuir para oscilações que os preditores atuais não explicam. O material da competição menciona o terremoto de abril de 2016, mas este experimento não estima seu efeito.</li>
+<li>Os coeficientes da regressão são os mesmos para todo o histórico. Como as vendas cresceram ao longo dos anos, ela tende a prever abaixo do real no período mais recente, inclusive no teste.</li>
+<li>A sexta-feira é o único dia em que a regressão perde da referência, provavelmente porque depende das vendas da quinta e o ajuste fixo para a sexta não acompanhou o crescimento desse dia.</li>
+<li>Os maiores erros do teste caem perto dos dias de pagamento e no fim de semana depois de um feriado. Os modelos não conhecem esse calendário, e o teste tem poucos dias assim (7 de pagamento e 1 feriado), o que limita as conclusões sobre essas datas.</li>
 <li>O resultado usa uma única janela final de oito semanas. Novos experimentos podem usar múltiplas janelas cronológicas de validação, preservando outro teste final.</li>
 <li>Em extensões, o uso de promoções depende de conhecer a programação na véspera. Transações do próprio dia ainda seriam desconhecidas no momento da previsão. Feriados exigem tratar abrangência local e datas transferidas.</li>
 </ul>
