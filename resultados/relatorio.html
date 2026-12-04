@@ -10741,7 +10741,279 @@ Viés da regressão no teste: -235.0
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>O gráfico junta as duas últimas tabelas. As linhas de quinta e sexta se afastam a partir de 2015, e no mesmo período o resíduo das sextas fica cada vez mais negativo, mais do que o de todos os dias.</p>
-<p>O motivo provável, então, é a combinação dessas coisas: a sexta depende de um ontem que vende pouco, a sexta da semana passada pesa pouco, e o ajuste fixo para a sexta não acompanhou o crescimento desse dia. Não é uma causa comprovada, e o teste tem só 8 sextas.</p>
+<p>O motivo provável, então, é a combinação dessas coisas, a sexta depende de um ontem que vende pouco, a sexta da semana passada pesa pouco, e o ajuste fixo para a sexta não acompanhou o crescimento desse dia. Não é uma causa comprovada, e o teste tem só 8 sextas.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=352b55ea">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="6.5-Erros-em-datas-especiais">6.5 Erros em datas especiais<a class="anchor-link" href="#6.5-Erros-em-datas-especiais">¶</a></h3><p>Os modelos não sabem quando é feriado ou dia de pagamento. Usamos as mesmas definições da exploração para ver se os erros são maiores nessas datas.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=71811116">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Dias de pagamento com resíduo negativo da regressão: 6 de 7
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>dias</th>
+<th>MAE_referencia</th>
+<th>MAE_regressao</th>
+</tr>
+<tr>
+<th>grupo</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Dias de pagamento</th>
+<td>7</td>
+<td>1419.0</td>
+<td>1366.0</td>
+</tr>
+<tr>
+<th>Feriados e eventos</th>
+<td>1</td>
+<td>633.0</td>
+<td>1305.0</td>
+</tr>
+<tr>
+<th>Dias comuns</th>
+<td>48</td>
+<td>1437.0</td>
+<td>768.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f382744a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Nos dias comuns a regressão erra bem menos que a referência, com MAE de 768 contra 1.437. Nos 7 dias de pagamento essa vantagem quase desaparece: 1.366 contra 1.419. Nesses dias a regressão previu abaixo do real 6 vezes em 7, provavelmente porque as vendas sobem perto do pagamento, como a exploração mostrou, e o modelo não sabe disso.</p>
+<p>O grupo de feriados e eventos tem um único dia, 11/08, em que a regressão errou 1.305 e a referência 633. Esse dia também é uma sexta, então não dá para separar o efeito do feriado do problema da sexta-feira. Os grupos são pequenos, e um único dia muda bastante o MAE de cada um.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=2a7b386b">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[38]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>date</th>
+<th>type</th>
+<th>locale</th>
+<th>locale_name</th>
+<th>description</th>
+<th>transferred</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>324</th>
+<td>2017-08-10</td>
+<td>Holiday</td>
+<td>National</td>
+<td>Ecuador</td>
+<td>Primer Grito de Independencia</td>
+<td>True</td>
+</tr>
+<tr>
+<th>325</th>
+<td>2017-08-11</td>
+<td>Transfer</td>
+<td>National</td>
+<td>Ecuador</td>
+<td>Traslado Primer Grito de Independencia</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bea3522b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>O feriado de 10/08 foi transferido para a sexta, 11/08, e formou um fim de semana prolongado.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=a1750eab">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[39]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>real</th>
+<th>referencia</th>
+<th>regressao</th>
+<th>residuo_regressao</th>
+<th>grupo</th>
+<th>dia_semana</th>
+</tr>
+<tr>
+<th>date</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>2017-07-01</th>
+<td>17629.0</td>
+<td>13069.0</td>
+<td>13241.0</td>
+<td>-4388.0</td>
+<td>Dias de pagamento</td>
+<td>Sáb</td>
+</tr>
+<tr>
+<th>2017-07-02</th>
+<td>19170.0</td>
+<td>14657.0</td>
+<td>15432.0</td>
+<td>-3738.0</td>
+<td>Dias comuns</td>
+<td>Dom</td>
+</tr>
+<tr>
+<th>2017-08-12</th>
+<td>9391.0</td>
+<td>12463.0</td>
+<td>12988.0</td>
+<td>3597.0</td>
+<td>Dias comuns</td>
+<td>Sáb</td>
+</tr>
+<tr>
+<th>2017-08-13</th>
+<td>9811.0</td>
+<td>13248.0</td>
+<td>12271.0</td>
+<td>2460.0</td>
+<td>Dias comuns</td>
+<td>Dom</td>
+</tr>
+<tr>
+<th>2017-08-01</th>
+<td>10941.0</td>
+<td>8047.0</td>
+<td>8732.0</td>
+<td>-2209.0</td>
+<td>Dias de pagamento</td>
+<td>Ter</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5309c526">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Os maiores erros caem em duas situações. Em 01 e 02/07, o primeiro fim de semana do mês, logo depois do pagamento de 30/06, as vendas passaram de 17 mil e 19 mil, e as duas previsões ficaram bem abaixo. A exploração já mostrava que os dias 1 a 3 têm as maiores medianas do mês e que os valores extremos aparecem mais perto do pagamento. Em 01/08 acontece o mesmo, em menor escala.</p>
+<p>Em 12 e 13/08, o fim de semana depois do feriado, aconteceu o contrário. A loja vendeu cerca de 9,4 mil e 9,8 mil, bem abaixo das medianas de sábado e domingo no treino (12.105 e 13.176), e os dois métodos previram acima do real. Uma possibilidade é que parte dos clientes tenha viajado no feriado prolongado, mas os dados não permitem confirmar. Como os modelos não conhecem o calendário de feriados e pagamentos, erros assim já eram esperados.</p>
 </div>
 </div>
 </div>
