@@ -10084,6 +10084,78 @@ Dias com resíduo negativo: 31 de 56
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c0bcc71">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="6.2-R%C2%B2-comparado-%C3%A0-refer%C3%AAncia">6.2 R² comparado à referência<a class="anchor-link" href="#6.2-R%C2%B2-comparado-%C3%A0-refer%C3%AAncia">¶</a></h3><p>O R² compara os erros de um método com os erros de quem prevê sempre a média das vendas do teste. Vale 1 quando a previsão é perfeita, 0 quando o método erra tanto quanto essa média e fica negativo quando erra mais.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noInput" id="cell-id=6c3daae9">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>R2</th>
+</tr>
+<tr>
+<th>modelo</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>referencia</th>
+<td>0.537</td>
+</tr>
+<tr>
+<th>regressao</th>
+<td>0.793</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=596011da">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>A regressão tem R² de 0,79 no teste, contra 0,54 da referência semanal. Os erros da regressão deixam sem explicar cerca de um quinto da variação das vendas nessas oito semanas, enquanto a referência deixa quase metade. A ordem dos métodos é a mesma do MAE.</p>
+<p>Esse R² é calculado em dias que o modelo não usou no ajuste, então mede a qualidade das previsões e não só o quanto a reta se encaixa no treino. Mesmo assim, ele é sensível aos erros grandes, como os de 01 e 02/07, e com 56 dias poucas datas pesam bastante no resultado.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=analise-14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
