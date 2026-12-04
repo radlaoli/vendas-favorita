@@ -22,7 +22,7 @@ O histórico `train.csv` fornece os dados de modelagem. O `stores.csv` contextua
 
 - `notebooks/analise.ipynb` possui a análise canônica, do início ao fim.
 - `executar.py` executa o notebook e exporta o relatório HTML.
-- `figures/` contém os gráficos gerados pela análise (01 a 03 e 06 a 11 na exploração, 04 e 05 no teste).
+- `figures/` contém os gráficos gerados pela análise (01 a 03 e 06 a 11 na exploração, 04 e 05 no teste, 12 a 15 na análise dos erros).
 - `resultados/` contém tabelas, previsões e o relatório de leitura.
 - `data/README.md` explica como obter os dados originais.
 - `requirements.txt` fixa as versões das bibliotecas principais.
@@ -49,11 +49,11 @@ Reindexamos o calendário diário antes de calcular as defasagens. Mantemos as v
 
 Codificamos o dia da semana em seis indicadores, com segunda-feira como referência. Os preditores da regressão são esses indicadores e as vendas de 1 e 7 dias antes. Limitamos previsões negativas a zero. A referência semanal usa diretamente as vendas de sete dias antes.
 
-O MAE é a métrica principal. Reportamos também o RMSE, o viés médio e os erros por dia da semana. A análise é descritiva e preditiva, com limites de generalização explícitos.
+O MAE é a métrica principal. Reportamos também o RMSE, o R², o viés médio e os erros por dia da semana. A análise é descritiva e preditiva, com limites de generalização explícitos.
 
 ## Principais resultados
 
-No teste de 21/06/2017 a 15/08/2017, com 56 previsões de um dia à frente, a referência semanal apresentou MAE de 1420.34 e a regressão linear, 852.67, na escala de `sales`. A redução relativa do MAE foi de 39.97%. A validação já havia selecionado a regressão pelo menor MAE.
+No teste de 21/06/2017 a 15/08/2017, com 56 previsões de um dia à frente, a referência semanal apresentou MAE de 1420.34 e a regressão linear, 852.67, na escala de `sales`. A redução relativa do MAE foi de 39.97%. A validação já havia selecionado a regressão pelo menor MAE. O R² no teste foi de 0.79 para a regressão e 0.54 para a referência. A regressão tende a prever abaixo do real, em grande parte porque as vendas cresceram ao longo dos anos e seus coeficientes são fixos, e erra mais nas sextas e perto dos dias de pagamento.
 
 O recorte tem 1.684 registros e quatro datas sem registro, todas em 25 de dezembro. As cinco vendas zeradas ocorrem em 1° de janeiro. Preservamos esses zeros, sem atribuir causa confirmada. A modelagem utiliza 1.585 dias de treino, 28 de validação e 56 de teste, após remover dias sem alvo ou sem os históricos exigidos. A tabela de cobertura no relatório documenta as exclusões.
 
