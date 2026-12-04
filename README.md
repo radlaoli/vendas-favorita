@@ -22,7 +22,7 @@ O histórico `train.csv` fornece os dados de modelagem. O `stores.csv` contextua
 
 - `notebooks/analise.ipynb` possui a análise canônica, do início ao fim.
 - `executar.py` executa o notebook e exporta o relatório HTML.
-- `figures/` contém os cinco gráficos gerados pela análise.
+- `figures/` contém os gráficos gerados pela análise (01 a 03 e 06 a 11 na exploração, 04 e 05 no teste).
 - `resultados/` contém tabelas, previsões e o relatório de leitura.
 - `data/README.md` explica como obter os dados originais.
 - `requirements.txt` fixa as versões das bibliotecas principais.
