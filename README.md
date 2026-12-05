@@ -22,7 +22,7 @@ O histórico `train.csv` fornece os dados de modelagem. O `stores.csv` contextua
 
 - `notebooks/analise.ipynb` possui a análise canônica, do início ao fim.
 - `executar.py` executa o notebook e exporta o relatório HTML.
-- `figures/` contém os gráficos gerados pela análise (01 a 03 e 06 a 11 na exploração, 04 e 05 no teste, 12 a 15 na análise dos erros).
+- `figures/` contém os gráficos gerados pela análise (01 a 03 e 06 a 11 na exploração, 16 a 18 nos testes exploratórios, 04 e 05 no teste, 19 e 20 na incerteza e na robustez do resultado, 12 a 15 na análise dos erros).
 - `resultados/` contém tabelas, previsões e o relatório de leitura.
 - `data/README.md` explica como obter os dados originais.
 - `requirements.txt` fixa as versões das bibliotecas principais.
@@ -39,7 +39,7 @@ py -m venv .venv
 
 Se os arquivos já estiverem em outra pasta, informe-a em `--data-dir`. O leitor aceita tanto `train.csv` como `train.csv/train.csv`, e o mesmo vale para os demais nomes. A execução atualiza o notebook e os resultados gerados. Para trabalhar interativamente, abra o notebook em um editor com suporte a Jupyter e selecione o ambiente com as dependências instaladas.
 
-O código usa somente operações determinísticas, sem amostragem aleatória ou busca aleatória de parâmetros. Cada execução calcula novamente as duas avaliações usando o protocolo fixado neste README. Mudanças de método após consultar o teste exigem registrar um novo experimento e reservar outro período final para uma avaliação independente.
+O código não usa busca aleatória de parâmetros. A única amostragem aleatória é o bootstrap da seção 5.2, com semente fixa, então os resultados se repetem a cada execução. Cada execução calcula novamente as duas avaliações usando o protocolo fixado neste README. Mudanças de método após consultar o teste exigem registrar um novo experimento e reservar outro período final para uma avaliação independente.
 
 ## Decisões metodológicas
 
@@ -53,7 +53,9 @@ O MAE é a métrica principal. Reportamos também o RMSE, o R², o viés médio 
 
 ## Principais resultados
 
-No teste de 21/06/2017 a 15/08/2017, com 56 previsões de um dia à frente, a referência semanal apresentou MAE de 1420.34 e a regressão linear, 852.67, na escala de `sales`. A redução relativa do MAE foi de 39.97%. A validação já havia selecionado a regressão pelo menor MAE. O R² no teste foi de 0.79 para a regressão e 0.54 para a referência. A regressão tende a prever abaixo do real, em grande parte porque as vendas cresceram ao longo dos anos e seus coeficientes são fixos, e erra mais nas sextas e perto dos dias de pagamento.
+No teste de 21/06/2017 a 15/08/2017, com 56 previsões de um dia à frente, a referência semanal apresentou MAE de 1420.34 e a regressão linear, 852.67, na escala de `sales`. A redução relativa do MAE foi de 39.97%. A validação já havia selecionado a regressão pelo menor MAE. A regressão errou menos em todas as 8 semanas do teste (Wilcoxon pareado nos erros, p < 0,001), e o intervalo de 95% da redução do MAE vai de 26% a 55% (bootstrap por semanas). Em 12 janelas de 56 dias anteriores ao teste, ela venceu em 11, com redução mediana de 25%; a exceção foi o fim de ano de 2016. Repetir as vendas de ontem teria MAE de 2207.32, então a referência semanal é a mais forte das duas referências simples. O R² no teste foi de 0.79 para a regressão e 0.54 para a referência. A regressão tende a prever abaixo do real, em grande parte porque as vendas cresceram ao longo dos anos e seus coeficientes são fixos, e erra mais nas sextas e perto dos dias de pagamento.
+
+Nos testes exploratórios do treino, os dias de pagamento venderam cerca de 7,5% acima de um dia típico (Mann-Whitney, p < 0,001), e isso se repetiu em 46 de 53 meses (Wilcoxon pareado). A Black Friday não se destacou dos dias vizinhos, porque o fim de novembro inteiro vende mais. A quantidade de itens em promoção teve associação positiva fraca com as vendas (Spearman de 0,22), que cai para 0,11 sem a tendência dentro do ano. Esses resultados são indícios, já que as perguntas surgiram durante a exploração.
 
 O recorte tem 1.684 registros e quatro datas sem registro, todas em 25 de dezembro. As cinco vendas zeradas ocorrem em 1° de janeiro. Preservamos esses zeros, sem atribuir causa confirmada. A modelagem utiliza 1.585 dias de treino, 28 de validação e 56 de teste, após remover dias sem alvo ou sem os históricos exigidos. A tabela de cobertura no relatório documenta as exclusões.
 
