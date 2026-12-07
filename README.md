@@ -21,9 +21,10 @@ O histórico `train.csv` fornece os dados de modelagem. O `stores.csv` contextua
 ## Organização
 
 - `notebooks/analise.ipynb` possui a análise canônica, do início ao fim.
+- `notebooks/aplicar_modelo.ipynb` aplica o modelo final a outra loja, de forma interativa.
 - `executar.py` executa o notebook e exporta o relatório HTML.
 - `figures/` contém os gráficos gerados pela análise (01 a 03 e 06 a 11 na exploração, 16 a 18 nos testes exploratórios, 04 e 05 no teste, 19 e 20 na incerteza e na robustez do resultado, 12 a 15 e 21 na análise dos erros).
-- `resultados/` contém tabelas, previsões e o relatório de leitura.
+- `resultados/` contém tabelas, previsões e o relatório de leitura. O `modelo_regressao.json` guarda a equação final (intercepto e coeficientes).
 - `data/README.md` explica como obter os dados originais.
 - `requirements.txt` fixa as versões das bibliotecas principais.
 
@@ -40,6 +41,17 @@ py -m venv .venv
 Se os arquivos já estiverem em outra pasta, informe-a em `--data-dir`. O leitor aceita tanto `train.csv` como `train.csv/train.csv`, e o mesmo vale para os demais nomes. A execução atualiza o notebook e os resultados gerados. Para trabalhar interativamente, abra o notebook em um editor com suporte a Jupyter e selecione o ambiente com as dependências instaladas.
 
 O código não usa busca aleatória de parâmetros. A única amostragem aleatória é o bootstrap da seção 5.2, com semente fixa, então os resultados se repetem a cada execução. Cada execução calcula novamente as duas avaliações usando o protocolo fixado neste README. Mudanças de método após consultar o teste exigem registrar um novo experimento e reservar outro período final para uma avaliação independente.
+
+## Aplicação do modelo em outra loja
+
+O `analise.ipynb` salva a equação da regressão final em `resultados/modelo_regressao.json`. O notebook `aplicar_modelo.ipynb` usa esse arquivo para prever a família GROCERY I de qualquer loja do `train.csv`, sem treinar o modelo de novo. Rode a célula de preparação, escolha a loja, o período e o modelo e clique em **Aplicar modelo**. Na célula seguinte, clique em **Verificar** para ver as métricas, o gráfico ou a tabela dia a dia. O período padrão é o mesmo do teste (21/06 a 15/08/2017).
+
+Há duas opções de modelo:
+
+- **Congelado da loja 44:** aplica a equação salva, com os coeficientes da loja 44. Com a loja 44 e o período padrão, reproduz o MAE de 852.67 do teste.
+- **Reajustado:** usa os mesmos preditores, mas estima os coeficientes com o histórico da loja escolhida antes do início do período.
+
+Os controles usam `ipywidgets` e funcionam ao abrir o notebook no Jupyter ou no VS Code com o ambiente `.venv`. No GitHub, o notebook aparece apenas como leitura. Os coeficientes da loja 44 estão na escala dessa loja, então o modelo congelado erra bastante em lojas que vendem quantidades muito diferentes. Nesses casos, a opção reajustada é a mais adequada.
 
 ## Decisões metodológicas
 
